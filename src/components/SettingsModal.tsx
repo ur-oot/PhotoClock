@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   X,
   RefreshCw,
@@ -10,6 +10,7 @@ import {
 import type { StoredPhoto } from '../types/unsplash';
 import { useTranslation } from '../hooks/useTranslation';
 import { useSettings } from '../contexts/SettingsContext';
+import { useSwipeToDismiss } from '../hooks/useSwipeToDismiss';
 import { ClockSettingsTab } from './settings/ClockSettingsTab';
 import { PhotoSettingsTab } from './settings/PhotoSettingsTab';
 import { DeviceSettingsTab } from './settings/DeviceSettingsTab';
@@ -40,6 +41,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const { t } = useTranslation(language);
   type SettingsSection = 'clock' | 'photos' | 'device' | 'library';
   const [activeSection, setActiveSection] = useState<SettingsSection>('clock');
+  const panelRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const { isDragging, panelStyle, handleProps } = useSwipeToDismiss({
+    isOpen,
+    onClose,
+    panelRef,
+    scrollRef,
+  });
 
   if (!isOpen) return null;
 
@@ -78,40 +88,50 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
       {/* ライブサイドインスペクターパネル本体 */}
       <div
-        className="fixed z-50 pointer-events-auto bg-stone-100/95 backdrop-blur-2xl flex flex-col overflow-hidden border border-white/60 shadow-[0_20px_60px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.4)] transition-all duration-300 ease-out bottom-0 left-0 right-0 max-h-[68vh] rounded-t-3xl border-b-0 md:bottom-3 md:top-3 md:left-3 md:right-auto md:w-[440px] md:max-w-[calc(100vw-24px)] md:max-h-none md:rounded-3xl md:border-b"
+        ref={panelRef}
+        style={panelStyle}
+        className={`fixed z-50 pointer-events-auto bg-stone-100/95 backdrop-blur-2xl flex flex-col overflow-hidden border border-white/60 shadow-[0_20px_60px_rgba(0,0,0,0.35),0_0_0_1px_rgba(255,255,255,0.4)] bottom-0 left-0 right-0 max-h-[68svh] rounded-t-3xl border-b-0 md:bottom-3 md:top-3 md:left-3 md:right-auto md:w-[440px] md:max-w-[calc(100vw-24px)] md:max-h-none md:rounded-3xl md:border-b ${
+          isDragging ? 'transition-none' : 'transition-transform duration-300 ease-out motion-reduce:transition-none'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* モバイル用ドラッグハンドル */}
-        <div className="md:hidden flex items-center justify-center pt-2.5 pb-1 shrink-0">
-          <div className="w-10 h-1 rounded-full bg-stone-300" />
-        </div>
-
-        {/* パネル上部ヘッダー */}
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-stone-200/80 shrink-0 bg-white/40">
-          <div className="flex items-center space-x-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-stone-400" />
-            <h2 className="text-sm font-bold tracking-tight text-stone-900">PhotoClock</h2>
-            <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-stone-200/70 text-stone-600">
-              v0.2.0
-            </span>
+        {/* モバイル用スワイプ領域（ドラッグハンドル＋ヘッダー） */}
+        <div
+          {...handleProps}
+          className="shrink-0 touch-none md:touch-auto"
+        >
+          {/* モバイル用ドラッグハンドル */}
+          <div className="md:hidden flex items-center justify-center pt-3 pb-1.5">
+            <div className="w-10 h-1 rounded-full bg-stone-300" />
           </div>
-          <div className="flex items-center space-x-1">
-            <button
-              type="button"
-              onClick={onRefreshPhoto}
-              className="p-1.5 text-stone-600 hover:text-stone-900 rounded-lg hover:bg-stone-200/60 transition-colors"
-              title={t('settings.changePhotoNow')}
-            >
-              <RefreshCw className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-1.5 text-stone-500 hover:text-stone-900 rounded-lg hover:bg-stone-200/60 transition-colors"
-              aria-label="Close settings"
-            >
-              <X className="w-4 h-4" />
-            </button>
+
+          {/* パネル上部ヘッダー */}
+          <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-stone-200/80 bg-white/40">
+            <div className="flex items-center space-x-2">
+              <div className="w-2.5 h-2.5 rounded-full bg-stone-400" />
+              <h2 className="text-sm font-bold tracking-tight text-stone-900">PhotoClock</h2>
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-stone-200/70 text-stone-600">
+                v0.2.0
+              </span>
+            </div>
+            <div className="flex items-center space-x-1">
+              <button
+                type="button"
+                onClick={onRefreshPhoto}
+                className="p-1.5 text-stone-600 hover:text-stone-900 rounded-lg hover:bg-stone-200/60 transition-colors"
+                title={t('settings.changePhotoNow')}
+              >
+                <RefreshCw className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-1.5 text-stone-500 hover:text-stone-900 rounded-lg hover:bg-stone-200/60 transition-colors"
+                aria-label="Close settings"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -145,7 +165,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         {/* スクロール可能な設定コンテナ */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5 min-w-0">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-5 min-w-0">
           {activeSection === 'clock' && <ClockSettingsTab />}
 
           {activeSection === 'photos' && (
