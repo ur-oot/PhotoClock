@@ -62,6 +62,7 @@ export interface StoredPhoto {
   id: string;
   url: string; // full resolution image url
   thumbUrl: string; // small image url
+  photoHtml?: string; // Unsplash photo page url
   description?: string | null;
   downloadLocation?: string;
   user: {
