@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import {
   X,
+  PanelLeftClose,
   RefreshCw,
   Heart,
   Clock,
@@ -127,9 +128,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 type="button"
                 onClick={onClose}
                 className="p-1.5 text-stone-500 hover:text-stone-900 rounded-lg hover:bg-stone-200/60 transition-colors"
-                aria-label="Close settings"
+                title={t('common.close')}
+                aria-label={t('common.close')}
               >
-                <X className="w-4 h-4" />
+                <PanelLeftClose className="hidden md:block w-4 h-4" />
+                <X className="md:hidden w-4 h-4" />
               </button>
             </div>
           </div>

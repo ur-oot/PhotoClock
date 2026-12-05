@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
-import { Menu, Maximize, Minimize, Keyboard } from 'lucide-react';
+import { PanelLeft, SlidersHorizontal, X, Maximize, Minimize, Keyboard } from 'lucide-react';
 import { useSettings } from './contexts/SettingsContext';
 import { usePhotoManager } from './hooks/usePhotoManager';
 import { usePhotoFavorites } from './hooks/usePhotoFavorites';
@@ -329,13 +329,21 @@ export default function App() {
         >
           <button
             onClick={() => setIsModalOpen((prev) => !prev)}
-            aria-label={t('photoCredit.openSettings')}
-            title={t('photoCredit.openSettings')}
+            aria-expanded={isModalOpen}
+            aria-label={isModalOpen ? t('common.close') : t('photoCredit.openSettings')}
+            title={isModalOpen ? t('common.close') : t('photoCredit.openSettings')}
             className={`w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-md text-stone-800 shadow-[0_4px_16px_rgba(0,0,0,0.15)] transition-all duration-200 ${
               isModalOpen ? 'bg-white text-stone-950 ring-2 ring-stone-400/50' : 'bg-white/60 hover:bg-white/85'
             }`}
           >
-            <Menu className="w-5 h-5" />
+            {isModalOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <>
+                <PanelLeft className="hidden md:block w-5 h-5" />
+                <SlidersHorizontal className="md:hidden w-5 h-5" />
+              </>
+            )}
           </button>
 
           {isFullscreenSupported && (
