@@ -317,62 +317,65 @@ export default function App() {
         </div>
       </div>
 
-      {/* 左上: 操作コントロール群（設定メニュー & フルスクリーン & ショートカットガイド） */}
-      <div
-        className={`absolute top-4 left-4 z-30 flex items-center space-x-2 transition-all duration-300 ${
-          !isZenHide && (isControlsVisible || isModalOpen || isHelpOpen)
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 -translate-y-2 pointer-events-none'
-        }`}
-      >
-        <button
-          onClick={() => setIsModalOpen((prev) => !prev)}
-          aria-label={t('photoCredit.openSettings')}
-          title={t('photoCredit.openSettings')}
-          className={`w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-md text-stone-800 shadow-[0_4px_16px_rgba(0,0,0,0.15)] transition-all duration-200 ${
-            isModalOpen ? 'bg-white text-stone-950 ring-2 ring-stone-400/50' : 'bg-white/60 hover:bg-white/85'
+      {/* 上部バー（左: 操作コントロール群 / 右: 撮影者クレジット） */}
+      <div className="absolute top-4 inset-x-4 z-30 flex items-center justify-between gap-2 pointer-events-none">
+        {/* 左上: 操作コントロール群（設定メニュー & フルスクリーン & ショートカットガイド） */}
+        <div
+          className={`shrink-0 flex items-center space-x-2 transition-all duration-300 ${
+            !isZenHide && (isControlsVisible || isModalOpen || isHelpOpen)
+              ? 'opacity-100 translate-y-0 pointer-events-auto'
+              : 'opacity-0 -translate-y-2 pointer-events-none'
           }`}
         >
-          <Menu className="w-5 h-5" />
-        </button>
-
-        {isFullscreenSupported && (
           <button
-            onClick={toggleFullscreen}
-            aria-label={isFullscreen ? t('photoCredit.fullscreenExit') : t('photoCredit.fullscreenEnter')}
-            title={isFullscreen ? t('photoCredit.fullscreenExit') : t('photoCredit.fullscreenEnter')}
+            onClick={() => setIsModalOpen((prev) => !prev)}
+            aria-label={t('photoCredit.openSettings')}
+            title={t('photoCredit.openSettings')}
+            className={`w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-md text-stone-800 shadow-[0_4px_16px_rgba(0,0,0,0.15)] transition-all duration-200 ${
+              isModalOpen ? 'bg-white text-stone-950 ring-2 ring-stone-400/50' : 'bg-white/60 hover:bg-white/85'
+            }`}
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+
+          {isFullscreenSupported && (
+            <button
+              onClick={toggleFullscreen}
+              aria-label={isFullscreen ? t('photoCredit.fullscreenExit') : t('photoCredit.fullscreenEnter')}
+              title={isFullscreen ? t('photoCredit.fullscreenExit') : t('photoCredit.fullscreenEnter')}
+              className="w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-md bg-white/60 hover:bg-white/85 text-stone-800 shadow-[0_4px_16px_rgba(0,0,0,0.15)] transition-all duration-200"
+            >
+              {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+            </button>
+          )}
+
+          <button
+            onClick={() => setIsHelpOpen(true)}
+            aria-label={t('photoCredit.shortcutsHelp')}
+            title={t('photoCredit.shortcutsHelp')}
             className="w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-md bg-white/60 hover:bg-white/85 text-stone-800 shadow-[0_4px_16px_rgba(0,0,0,0.15)] transition-all duration-200"
           >
-            {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+            <Keyboard className="w-5 h-5" />
           </button>
-        )}
+        </div>
 
-        <button
-          onClick={() => setIsHelpOpen(true)}
-          aria-label={t('photoCredit.shortcutsHelp')}
-          title={t('photoCredit.shortcutsHelp')}
-          className="w-11 h-11 flex items-center justify-center rounded-full backdrop-blur-md bg-white/60 hover:bg-white/85 text-stone-800 shadow-[0_4px_16px_rgba(0,0,0,0.15)] transition-all duration-200"
-        >
-          <Keyboard className="w-5 h-5" />
-        </button>
+        {/* 右上: 撮影者クレジット & お気に入りボタン */}
+        <PhotoCredit
+          photo={photo}
+          isVisible={!isZenHide && isControlsVisible && !isModalOpen && !isHelpOpen}
+          isFavorite={photo ? isFavorite(photo.id) : false}
+          onToggleFavorite={
+            photo
+              ? () => {
+                  const willBeFavorite = !isFavorite(photo.id);
+                  toggleFavorite(photo);
+                  showToast(willBeFavorite ? t('toast.addedToFavorites') : t('toast.removedFromFavorites'));
+                }
+              : undefined
+          }
+          language={language}
+        />
       </div>
-
-      {/* 右上: 撮影者クレジット & お気に入りボタン */}
-      <PhotoCredit
-        photo={photo}
-        isVisible={!isZenHide && isControlsVisible && !isModalOpen && !isHelpOpen}
-        isFavorite={photo ? isFavorite(photo.id) : false}
-        onToggleFavorite={
-          photo
-            ? () => {
-                const willBeFavorite = !isFavorite(photo.id);
-                toggleFavorite(photo);
-                showToast(willBeFavorite ? t('toast.addedToFavorites') : t('toast.removedFromFavorites'));
-              }
-            : undefined
-        }
-        language={language}
-      />
 
       {/* トースト通知フィードバック */}
       {toastMessage && (
