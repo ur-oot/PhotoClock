@@ -167,6 +167,7 @@ export const ja: TranslationDictionary = {
     on: '提供:',
     addFavorite: 'お気に入りに追加 (L)',
     removeFavorite: 'お気に入りから解除 (L)',
+    viewOnUnsplash: 'Unsplashで写真を見る',
     openSettings: '設定を開く',
     fullscreenEnter: 'フルスクリーン (F)',
     fullscreenExit: 'フルスクリーン解除 (F)',
