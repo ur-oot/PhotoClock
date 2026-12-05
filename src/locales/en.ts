@@ -167,6 +167,7 @@ export const en: TranslationDictionary = {
     on: 'on',
     addFavorite: 'Add to favorites (L)',
     removeFavorite: 'Remove from favorites (L)',
+    viewOnUnsplash: 'View on Unsplash',
     openSettings: 'Open settings',
     fullscreenEnter: 'Enter fullscreen (F)',
     fullscreenExit: 'Exit fullscreen (F)',

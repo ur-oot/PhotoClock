@@ -3,23 +3,11 @@ import { Heart, History, Trash2, ArrowUpRight } from 'lucide-react';
 import type { StoredPhoto } from '../../types/unsplash';
 import type { LanguageMode } from '../../hooks/usePhotoSettings';
 import { useTranslation } from '../../hooks/useTranslation';
-
-const UNSPLASH_UTM_PARAMS = 'utm_source=photoclock&utm_medium=referral';
-const UNSPLASH_HOME_URL = `https://unsplash.com/?${UNSPLASH_UTM_PARAMS}`;
-
-function appendUtmParams(url: string): string {
-  const separator = url.includes('?') ? '&' : '?';
-  return `${url}${separator}${UNSPLASH_UTM_PARAMS}`;
-}
-
-function getUserProfileUrl(item: StoredPhoto): string {
-  return `https://unsplash.com/@${item.user.username}?${UNSPLASH_UTM_PARAMS}`;
-}
-
-function getPhotoPageUrl(item: StoredPhoto): string {
-  const baseUrl = item.photoHtml || `https://unsplash.com/photos/${item.id}`;
-  return appendUtmParams(baseUrl);
-}
+import {
+  UNSPLASH_HOME_URL,
+  getUnsplashUserUrl,
+  getUnsplashPhotoUrl,
+} from '../../utils/unsplash';
 
 interface LibrarySettingsTabProps {
   language: LanguageMode;
@@ -127,7 +115,7 @@ export const LibrarySettingsTab: React.FC<LibrarySettingsTabProps> = ({
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <div className="min-w-0 flex items-center gap-1 text-stone-500">
                       <a
-                        href={getUserProfileUrl(item)}
+                        href={getUnsplashUserUrl(item.user.username)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="min-w-0 truncate text-stone-700 font-medium hover:underline"
@@ -145,7 +133,7 @@ export const LibrarySettingsTab: React.FC<LibrarySettingsTabProps> = ({
                       </a>
                     </div>
                     <a
-                      href={getPhotoPageUrl(item)}
+                      href={getUnsplashPhotoUrl(item.id, item.photoHtml)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="shrink-0 text-stone-400 hover:text-stone-700 flex items-center"
@@ -209,7 +197,7 @@ export const LibrarySettingsTab: React.FC<LibrarySettingsTabProps> = ({
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="min-w-0 flex items-center gap-1 text-stone-500">
                     <a
-                      href={getUserProfileUrl(item)}
+                      href={getUnsplashUserUrl(item.user.username)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="min-w-0 truncate text-stone-700 font-medium hover:underline"
@@ -227,7 +215,7 @@ export const LibrarySettingsTab: React.FC<LibrarySettingsTabProps> = ({
                     </a>
                   </div>
                   <a
-                    href={getPhotoPageUrl(item)}
+                    href={getUnsplashPhotoUrl(item.id, item.photoHtml)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 text-stone-400 hover:text-stone-700 flex items-center"

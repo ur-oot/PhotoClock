@@ -1,8 +1,13 @@
 import React from 'react';
-import { Heart, Download } from 'lucide-react';
+import { Heart, Download, ArrowUpRight } from 'lucide-react';
 import type { UnsplashPhoto } from '../types/unsplash';
 import { useTranslation } from '../hooks/useTranslation';
 import type { LanguageMode } from '../locales';
+import {
+  UNSPLASH_HOME_URL,
+  getUnsplashUserUrl,
+  getUnsplashPhotoUrl,
+} from '../utils/unsplash';
 
 interface PhotoCreditProps {
   photo: UnsplashPhoto | null;
@@ -24,9 +29,8 @@ export const PhotoCredit: React.FC<PhotoCreditProps> = ({
   if (!photo) return null;
 
   const user = photo.user;
-  const utmSuffix = '?utm_source=photoclock&utm_medium=referral';
-  const userProfileUrl = `https://unsplash.com/@${user.username}${utmSuffix}`;
-  const unsplashHomeUrl = `https://unsplash.com/${utmSuffix}`;
+  const userProfileUrl = getUnsplashUserUrl(user.username);
+  const photoPageUrl = getUnsplashPhotoUrl(photo.id, photo.links?.html);
 
   return (
     <aside
@@ -59,7 +63,7 @@ export const PhotoCredit: React.FC<PhotoCreditProps> = ({
         <span className="hidden sm:inline shrink-0 text-stone-400">{t('photoCredit.on')}</span>
         <span className="sm:hidden shrink-0 text-stone-400" aria-hidden="true">/</span>
         <a
-          href={unsplashHomeUrl}
+          href={UNSPLASH_HOME_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="shrink-0 hover:underline text-stone-900 font-semibold"
@@ -90,6 +94,18 @@ export const PhotoCredit: React.FC<PhotoCreditProps> = ({
             />
           </button>
         )}
+
+        {/* Unsplash個別写真ページリンク */}
+        <a
+          href={photoPageUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={t('photoCredit.viewOnUnsplash')}
+          aria-label={t('photoCredit.viewOnUnsplash')}
+          className="p-1 text-stone-500 hover:text-stone-900 rounded-full hover:bg-stone-200/70 transition-colors"
+        >
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
 
         {/* 元画像ダウンロード/表示リンク */}
         <a

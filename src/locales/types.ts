@@ -169,6 +169,7 @@ export interface TranslationDictionary {
     on: string;
     addFavorite: string;
     removeFavorite: string;
+    viewOnUnsplash: string;
     openSettings: string;
     fullscreenEnter: string;
     fullscreenExit: string;
