@@ -10,6 +10,7 @@ function convertToStoredPhoto(photo: UnsplashPhoto): StoredPhoto {
     id: photo.id,
     url: photo.urls.full,
     thumbUrl: photo.urls.small || photo.urls.thumb,
+    photoHtml: photo.links?.html,
     description: photo.description || photo.alt_description,
     downloadLocation: photo.links?.download_location,
     user: {

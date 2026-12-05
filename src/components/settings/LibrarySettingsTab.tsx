@@ -4,6 +4,23 @@ import type { StoredPhoto } from '../../types/unsplash';
 import type { LanguageMode } from '../../hooks/usePhotoSettings';
 import { useTranslation } from '../../hooks/useTranslation';
 
+const UNSPLASH_UTM_PARAMS = 'utm_source=photoclock&utm_medium=referral';
+const UNSPLASH_HOME_URL = `https://unsplash.com/?${UNSPLASH_UTM_PARAMS}`;
+
+function appendUtmParams(url: string): string {
+  const separator = url.includes('?') ? '&' : '?';
+  return `${url}${separator}${UNSPLASH_UTM_PARAMS}`;
+}
+
+function getUserProfileUrl(item: StoredPhoto): string {
+  return `https://unsplash.com/@${item.user.username}?${UNSPLASH_UTM_PARAMS}`;
+}
+
+function getPhotoPageUrl(item: StoredPhoto): string {
+  const baseUrl = item.photoHtml || `https://unsplash.com/photos/${item.id}`;
+  return appendUtmParams(baseUrl);
+}
+
 interface LibrarySettingsTabProps {
   language: LanguageMode;
   favorites: StoredPhoto[];
@@ -107,16 +124,33 @@ export const LibrarySettingsTab: React.FC<LibrarySettingsTabProps> = ({
                   />
                 </div>
                 <div className="p-3 flex-1 flex flex-col justify-between space-y-2.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-stone-700 font-medium truncate max-w-[160px]">
-                      {t('settings.favorites.photoBy', { name: item.user.name })}
-                    </span>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0 flex items-center gap-1 text-stone-500">
+                      <a
+                        href={getUserProfileUrl(item)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-w-0 truncate text-stone-700 font-medium hover:underline"
+                      >
+                        {item.user.name}
+                      </a>
+                      <span className="shrink-0 text-stone-400" aria-hidden="true">/</span>
+                      <a
+                        href={UNSPLASH_HOME_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="shrink-0 text-stone-600 font-medium hover:underline"
+                      >
+                        Unsplash
+                      </a>
+                    </div>
                     <a
-                      href={item.url}
+                      href={getPhotoPageUrl(item)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-stone-400 hover:text-stone-700 flex items-center space-x-0.5"
+                      className="shrink-0 text-stone-400 hover:text-stone-700 flex items-center"
                       title={t('settings.favorites.viewOnUnsplash')}
+                      aria-label={t('settings.favorites.viewOnUnsplash')}
                     >
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
@@ -172,16 +206,33 @@ export const LibrarySettingsTab: React.FC<LibrarySettingsTabProps> = ({
                 />
               </div>
               <div className="p-3 flex-1 flex flex-col justify-between space-y-2.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-stone-700 font-medium truncate max-w-[160px]">
-                    {t('settings.history.photoBy', { name: item.user.name })}
-                  </span>
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex items-center gap-1 text-stone-500">
+                    <a
+                      href={getUserProfileUrl(item)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-w-0 truncate text-stone-700 font-medium hover:underline"
+                    >
+                      {item.user.name}
+                    </a>
+                    <span className="shrink-0 text-stone-400" aria-hidden="true">/</span>
+                    <a
+                      href={UNSPLASH_HOME_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 text-stone-600 font-medium hover:underline"
+                    >
+                      Unsplash
+                    </a>
+                  </div>
                   <a
-                    href={item.url}
+                    href={getPhotoPageUrl(item)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-stone-400 hover:text-stone-700 flex items-center space-x-0.5"
+                    className="shrink-0 text-stone-400 hover:text-stone-700 flex items-center"
                     title={t('settings.history.viewOnUnsplash')}
+                    aria-label={t('settings.history.viewOnUnsplash')}
                   >
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>

@@ -118,7 +118,7 @@ export function usePhotoManager(
           thumb: stored.thumbUrl,
         },
         links: {
-          html: stored.user.html,
+          html: stored.photoHtml || `https://unsplash.com/photos/${stored.id}`,
           download_location: stored.downloadLocation || '',
         },
         user: {

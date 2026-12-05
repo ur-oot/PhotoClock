@@ -31,14 +31,14 @@ export const PhotoCredit: React.FC<PhotoCreditProps> = ({
   return (
     <aside
       aria-label="Photo attribution"
-      className={`absolute top-4 right-4 z-20 backdrop-blur-md bg-white/70 hover:bg-white/90 transition-all duration-300 rounded-full pl-3.5 pr-2 py-1.5 shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex items-center space-x-2.5 text-xs text-stone-700 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'
+      className={`min-w-0 max-w-full overflow-hidden backdrop-blur-md bg-white/70 hover:bg-white/90 transition-all duration-300 rounded-full pl-2.5 pr-1.5 sm:pl-3.5 sm:pr-2 py-1.5 shadow-[0_4px_16px_rgba(0,0,0,0.15)] flex items-center gap-1.5 sm:gap-2.5 text-xs text-stone-700 ${
+        isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
       }`}
     >
-      <span className="text-stone-500">{t('photoCredit.by')}</span>
+      <span className="hidden sm:inline shrink-0 text-stone-500">{t('photoCredit.by')}</span>
 
       {user.profile_image?.small && (
-        <a href={userProfileUrl} target="_blank" rel="noopener noreferrer" className="block">
+        <a href={userProfileUrl} target="_blank" rel="noopener noreferrer" className="hidden sm:block shrink-0">
           <img
             src={user.profile_image.small}
             alt={user.name}
@@ -47,27 +47,28 @@ export const PhotoCredit: React.FC<PhotoCreditProps> = ({
         </a>
       )}
 
-      <div className="flex items-center space-x-1 font-medium">
+      <div className="min-w-0 flex items-center gap-1 font-medium">
         <a
           href={userProfileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:underline text-stone-900 font-semibold"
+          className="min-w-0 truncate hover:underline text-stone-900 font-semibold"
         >
           {user.name}
         </a>
-        <span className="text-stone-400">{t('photoCredit.on')}</span>
+        <span className="hidden sm:inline shrink-0 text-stone-400">{t('photoCredit.on')}</span>
+        <span className="sm:hidden shrink-0 text-stone-400" aria-hidden="true">/</span>
         <a
           href={unsplashHomeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:underline text-stone-900 font-semibold"
+          className="shrink-0 hover:underline text-stone-900 font-semibold"
         >
           Unsplash
         </a>
       </div>
 
-      <div className="flex items-center space-x-1 pl-1 border-l border-stone-300/80">
+      <div className="shrink-0 flex items-center gap-0.5 sm:gap-1 pl-1 border-l border-stone-300/80">
         {/* お気に入り（Like）ボタン */}
         {onToggleFavorite && (
           <button
